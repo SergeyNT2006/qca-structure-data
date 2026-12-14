@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{tabularx}
+
+\title{\textbf{Structure and Data: QCA as a Framework for Separating\\ Emergent Structure and Contingent Parameters in Particle Physics}}
+\author{Sergey A. Inozemtsev}
+\date{Version 15.1 (Final) \(\cdot\) December 14, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\textbf{Central thesis:} Particle physics splits into two distinct classes — \textit{structure}, which can be derived from the local unitary rules of a quantum cellular automaton (QCA), and \textit{data} (parameters), which must be assigned externally. We test this thesis numerically. The \textit{structure} — encompassing the Dirac equation, gauge symmetries, the Higgs mechanism, and the mechanism generating three fermion generations — is reproduced from QCA rules with an accuracy of \(10^{-15}\)–\(10^{-17}\) (8 distinct structural sectors, Class A). Consistency checks with known quantum mechanical theorems (CPT, \(c = 1\), entanglement, Pauli exclusion; Class B) and negative controls (square lattice, fundamental constants, CP conservation in 1D and 2 generations; Class C) define the boundary of this classification. Conversely, \textit{parameters} (masses, Yukawa couplings, fundamental constants, CP phase) cannot be derived and constitute input data (4 data classifications). The primary contribution remains methodological: a rigorous framework for classifying what is derivable from local unitarity and what must remain as input data. The classification additionally yields quantitative, falsifiable constraints that do not follow from continuum quantum mechanics or general relativity: the leading Lorentz-violating correction of each implemented rule is fixed in order and in rational coefficient by the rule itself, with no fitting. Converting published photon time-of-flight limits (GRB 090510 \cite{Abdo:2009, Vasileiou:2013}; GRB 221009A \cite{LHAASO:2024, Piran:2023}) yields an upper bound on the QCA lattice scale, \(a \lesssim 10^{7}\)–\(10^{10}\,l_{Pl}\), mutually consistent across four independent observational channels. The 1D Dirac rule carries no photon velocity correction at any order; the honeycomb rule excludes its fermionic cone as the photon sector (\(a < 0.07\,l_{Pl}\)); and the observed equality of photon and fermion speeds imposes a selection rule on the domain-wall profile within the Hamiltonian discretization family — the first instance in this program where the structure class constrains the data class from within. The product-form rebuild (nb21) establishes which parts of this picture are invariant under the change of discretization: the exact zero mode and the velocity identity are structure; the curvature coefficient is not. We additionally investigate a base-15 hypothesis for lepton masses. Using pairwise logarithmic ratios \(m_j/m_i\), base 15 yields a deviation of 0.028148 for leptons. A permutation test over 84 partitions of the 9 masses gives \(p_{abs} = 10/84 = 0.1190\); the status is \textbf{not established} (does not reach the 5\% significance level). The look-elsewhere effect is prominent: the triplet \(\{\mu, b, t\}\) at base 40 yields a deviation of 0.005912, which is 4.76 times better than the lepton signal. For quarks, no base yields a deviation below 5\%. The measured value \(\Sigma m_\nu = 0.0608\) eV (nb13) is a consistency check with the DESI DR2 upper bound. The framework does not depend on the base-15 hypothesis.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The Epistemological Paradox}
+The project began with a question about artificial intelligence. There exists a two-way epistemological wall between us and AI. The inversion of this observation is: \textit{what if we ourselves are in the position of an AI relative to some substrate?} We see the ``output'' (observable physics), but we do not see the ``hardware'' (the substrate).
+
+\subsection{Analogy: ``Arithmetic and Ink''}
+Imagine a sheet of paper with numbers written on it. You are a mathematician who knows only arithmetic and geometry. You can add numbers and measure the distances between them. But you \textbf{cannot} deduce from arithmetic why the digit ``7'' is drawn with straight lines while ``2'' is curved, or why ``5'' is written in red and ``7'' in blue. These properties are \textbf{real}, but they are \textbf{not} part of the mathematical rules. They are \textbf{characteristics of the medium} (the ink, the handwriting).
+
+In this project, we show that physics is structured analogously: \textbf{rules} (symmetries, interactions, the speed of light, CPT, entanglement, three generations) are derivable, whereas \textbf{parameters} (masses, coupling constants, the CP phase) are the ``ink'' that cannot be derived from the rules.
+
+It is worth noting how this approach differs from existing programs. The Froggatt–Nielsen mechanism \cite{Froggatt:1979} attempts to explain the mass hierarchy via new symmetries (which would make masses \textit{structure}), while Wolfram's computational model \cite{Wolfram:2002} treats the universe as a network of rules (similar to our QCA ontology). Our approach differs: we do not attempt to derive the parameters (Froggatt–Nielsen), nor do we claim the hypergraph generates specific particle masses (Wolfram). Instead, we classify which parts of the Standard Model \textit{can} be derived and rigorously isolate the rest as irreducible input data.
+
+\subsection{What This Approach Does \textit{Not} Claim}
+We emphasize three points to prevent misunderstanding.
+
+\textbf{First}, the approach does \textbf{not} claim that the Universe is a \textit{simulation}. There is no ``simulator outside'' executing our world as a program. QCA is an \textbf{ontology}, not the simulation hypothesis: the claim is that physics \textit{is} a local unitary rule, not that someone \textit{computes} it. There is no ``before the rule'' and no ``outside the rule'' — there is only the rule. This distinction aligns with the information-theoretic view of the universe \cite{Lloyd:2006}, but it strictly avoids the implication of an external simulator. It is also closely related to the ontological interpretation of cellular automata by 't~Hooft \cite{tHooft:2016} and Elze \cite{Elze:2022}, who likewise treat the automaton as the fundamental rule rather than as a computational simulation of external hardware.
+
+\textbf{Second}, the approach does \textbf{not} claim to be a ``theory of everything''. It classifies what is derivable from local unitarity and what must be given as input; it does not derive the Standard Model, gravity, or cosmology. Eight distinct sectors of Class A, four checks of Class B, five negative controls of Class C, and four data classifications — this is the \textbf{full scope} of the structural classification, nothing more. Section~\ref{sec:bounds} extends this classification to a set of quantitative, falsifiable bounds on the lattice scale.
+
+\textbf{Third}, the approach does \textbf{not} claim that the substrate is directly knowable. We see the ``output'' (physics) and classify it into structure and data. We do not see the hardware level. Whether the substrate exists, what it is, and how our output relates to it — the approach \textbf{leaves in brackets} and does not resolve. The structure/data classification works \textit{inside} the output, regardless of what lies behind it.
+
+\section{Methodology}
+Quantum Cellular Automaton (QCA) is a minimal model of local unitary computation: a discrete lattice, discrete time steps, and a local update rule \(\mathcal{U}\). It represents the smallest set of assumptions required to ask: ``What follows from locality and unitarity?'' For a comprehensive overview of the QCA framework, including its structural and universality results, see Arrighi \cite{Arrighi:2019}.
+
+\textit{Relationship to previous work.} The derivations of Weyl, Dirac, and Maxwell equations from QCA are not new: they were established analytically by the Pisa group (D'Ariano, Perinotti, Bisio, and Tosini) \cite{Bisio:2015, D'Ariano:2017}. Our contribution is not the re-derivation of these known results, but the construction of a unified \textbf{classification framework} (8+4+5+4). Specifically, we provide: (i) the architectural separation of structure and data; (ii) the negative controls (Class C) that define the boundaries of the QCA derivations; and (iii) the rigorous statistical treatment of the data. We employ the QCA as a numerical testbed to verify these established analytical results (nb01–nb03, nb06) and extend them to new sectors (nb04, nb05, nb08, nb18).
+
+\textit{Reconstruction vs. Derivation.} We acknowledge that the QCA update rules are constructed with the target continuum limit in mind; in this sense, the procedure is a \textit{reconstruction} rather than a blind derivation. However, this reconstruction is justified by \textbf{uniqueness theorems} established in the QCA framework \cite{Arrighi:2019, Bisio:2015}: given locality, unitarity, and isotropy, the only possible free-field continuum limits are the Weyl, Dirac, and Maxwell equations. Therefore, the numerical reconstructions in nb01–nb03 verify these uniqueness classes. A sector is admitted to Class A only if the continuum limit is reached without fitting any parameters. The varying precision across sectors (\(10^{-17}\) for gauge fields vs. \(0.1\%\) for the Higgs BCS condensate) reflects the different numerical methods (exact diagonalization vs. iterative mean-field).
+
+\section{Structure Sectors (Class A)}
+There are \textbf{8 distinct sectors} of structure derived from local QCA rules:
+\begin{itemize}
+    \item \textbf{nb01:} 1D Dirac equation (\(10^{-15}\));
+    \item \textbf{nb02:} U(1) gauge field / photon (\(10^{-17}\));
+    \item \textbf{nb03:} SU(2) / W, Z bosons (\(10^{-16}\));
+    \item \textbf{nb04:} Independence of gauge invariance and unitarity from mass (\(m \in [0.01, 1.5]\); scatter of residuals and variance below the required order);
+    \item \textbf{nb05:} Higgs mechanism via a BCS condensate (0.1\%) (within a BCS-condensate toy model; not the full SM Higgs);
+    \item \textbf{nb06:} 2D Dirac equation on a honeycomb lattice (Fermi velocity ratio \(\alpha = 1.01\), isotropy 1.0000; \(\alpha \to 1\) in the continuum limit);
+    \item \textbf{nb08:} 3D Dirac on a 4D domain wall (\(E_0 = 0\), probability density on the wall 51\%);
+    \item \textbf{nb18 Parts B–C:} Three generations — \(N\) walls \(\to\) \(N\) modes in 1D SSH (exact correspondence, \(|\langle\gamma_5\rangle| = 1.0000\)); 2D is realized via overlap fermions (Ginsparg–Wilson residual \(\sim 3 \times 10^{-15}\)).
+\end{itemize}
+
+\subsection{Consistency Checks (Class B)}
+These are not ``confirmation levels'' in the same sense — QCA reproduces known quantum mechanical theorems without adding independent content:
+\begin{itemize}
+    \item \textbf{nb12:} CPT, \(m = \bar{m}\);
+    \item \textbf{nb15:} \(c = 1\) from locality (group velocity \(v_F = 1.000000\) in step/tick units);
+    \item \textbf{nb16:} CHSH = \(2\sqrt{2}\) is preserved;
+    \item \textbf{nb17:} Exchange sign \(-1\) for fermions, \(+1\) for bosons.
+\end{itemize}
+
+\subsection{Negative Controls (Class C)}
+\begin{itemize}
+    \item \textbf{nb07:} Square 2D lattice yields anisotropy \(> 1.15\) (contrast with the honeycomb lattice);
+    \item \textbf{nb11:} Null result for the 4D wall geometry (no hidden 1/32 factors in velocities);
+    \item \textbf{nb14:} No hidden grid for fundamental constants (error \(\sim 10^{-3}\));
+    \item \textbf{nb18 Part A:} Naive 2D lattice — 4 Dirac points (fermion doubling);
+    \item \textbf{nb19 T0–T2:} CP is conserved in 1D and 2 generations.
+\end{itemize}
+
+\textit{How negative controls were tested.} All controls use the same 5\% decision threshold as the leptons, although their metrics are control-specific (anisotropy for nb07, error magnitude for nb14, Dirac point count for nb18A). The 84-triplet permutation test is applied exclusively to the lepton triplet — the controls are evaluated separately and are not included in the 84 partitions. Specifically, these controls exclude: (a) \textbf{quarks} — demonstrating that the base-15 preference is not a universal property of any mass triplet (0 bases with dev \(< 5\%\)); (b) \textbf{nb14 (constants)} — showing that the preference is not a consequence of metric choice (no hidden grid at \(10^{-3}\)); (c) \textbf{nb07 (square lattice)} — proving that the 2D effect is not an artifact of the honeycomb structure (anisotropy \(> 1.15\)); (d) \textbf{nb18 Part A (naive lattice)} — showing that chiral anomalies do not create an illusion of topology (4 Dirac points explicitly).
+
+\subsection{Data Classifications}
+\begin{itemize}
+    \item \textbf{nb09:} SVD of quark masses (rank-1, 99.7\%, factor 2 — effectively reflecting the dominance of the top quark mass);
+    \item \textbf{nb10:} Base scan (see Section \ref{sec:base15});
+    \item \textbf{nb13:} Neutrinos — the measured mass sum \(\Sigma m_\nu = 0.0608\) eV (Planck 2018 + BAO compilation) is consistent with the DESI DR2 upper bound (\(\Sigma m_\nu < 0.072\) eV at 95\% CL) \cite{DESI:2025}. This is a \textbf{consistency check, not a prediction}: the model does not predict the value in advance and does not fit the parameter. There is no full base-15 grid for neutrinos.
+    \item \textbf{nb19 T4–T5:} CP violation — the phase \(\delta\) cannot be derived from the rules and is an input (see Section \ref{sec:cp}).
+\end{itemize}
+
+\section{Synthesis: 8 + 4 + 5 + 4}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Class} & \textbf{Count} & \textbf{Notebooks} & \textbf{Role} \\ \hline
+A — Distinct structural sectors & \textbf{8} & nb01–06, 08, 18 Parts B–C & Structure is derived \\ \hline
+B — Consistency with quantum mechanics & \textbf{4} & nb12, 15–17 & Consistent with QM theorems \\ \hline
+C — Negative controls & \textbf{5} & nb07, 11, 14, 18 Part A, 19 T0–T2 & Classification is non-trivial \\ \hline
+Data — Parameter classifications & \textbf{4} & nb09, 10, 13, 19 T4–T5 & Remains as input \\ \hline
+\end{tabularx}
+\caption{The complete scope of the framework.}
+\end{table}
+
+\textit{The counts do not overlap; negative controls are not counted as confirmation levels. nb18 is split: Part A — Class C, Parts B–C — Class A. nb19 is split: T0–T2 — Class C, T4–T5 — Data.}
+
+\section{Three Generations: A Closed Sector (nb18)}
+\label{sec:generations}
+
+\subsection{Mechanism and Number}
+The Jackiw–Rossi mechanism \cite{Jackiw:1981} is \textbf{exact in 1D}: \(N\) SSH domain walls \cite{SSH:1979} yield exactly \(N\) zero modes with \(E = 0\) and \(|\langle\gamma_5\rangle| = 1.0000\). It is \textbf{realizable in 2D} via overlap fermions \cite{Ginsparg:1982} (Ginsparg–Wilson residual \(\sim 3 \times 10^{-15}\)). A naive 2D lattice suffers from fermion doubling (nb18 Part A) — this is a lattice artifact, not physics.
+
+The specific number \(N = 3\) is an \textbf{input fact}: the mechanism allows any \(N\), and the choice \(N = 3\) in nature is a parameter.
+
+\subsection{Verdict}
+\textbf{Three generations: mechanism = structure, number \(N=3\) = input.} The mechanism is derived exactly in 1D and is realizable in 2D. This does not depend on the base-15 hypothesis.
+
+\section{CP Violation: A Closed Sector (nb19)}
+\label{sec:cp}
+
+T0–T2: CP is conserved in 1D with real and complex masses, as well as in 2 generations (the phase is eliminated by a chiral rotation). T4: 3 generations with a toy CKM matrix — \(J(\delta) \neq 0\), maximum at \(\delta = \pi/2\), \(J = 0\) at \(\delta = 0\). T5: Majorana phases yield a non-zero \(J_M\), but they manifest in lepton-number-violating processes (\(0\nu\beta\beta\)), not in oscillations.
+
+\textbf{CP violation = data.} The framework can accommodate CP violation (via 3 generations or Majorana masses), but the phase \(\delta\) is not derived from the rules.
+
+\section{Base 15: An Exploratory Observation (nb10)}
+\label{sec:base15}
+
+\subsection{Statistic}
+\textit{Methodological note.} The base-15 analysis is presented here not as a candidate for a physical discovery, but as a \textbf{methodological demonstration} of how to rigorously test and falsify numerical hypotheses (numerology) in particle physics. The primary result of this section is the demonstration of the multiplicity correction (look-elsewhere effect) and the honest classification of a null result.
+
+In nb10, we use the statistic of pairwise logarithmic ratios:
+\begin{equation}
+\text{dev}(b) = \text{mean}_{i<j} \left| \log_b(m_j/m_i) - \text{round}(\log_b(m_j/m_i)) \right|.
+\end{equation}
+The statistic is scale-invariant by construction. The range of bases is \(b \in [2, 40]\).
+
+\subsection{Result for Leptons}
+Base 15 is the best for the lepton triplet: \(\text{dev} = 0.028148 \pm 1.61 \times 10^{-5}\) (Monte Carlo over PDG errors \cite{PDG:2022}, seed 42, \(N = 500\) — a stability test). It is the only base with a deviation below \(5\%\).
+
+\subsection{Permutation Test (Best-of-39)}
+We consider all 84 partitions of the 9 masses into groups of \(3 + 6\). For each group \(T\), we compute \(\text{dev}_{\text{best39}}(T) = \min_{b \in [2,40]} \text{dev}(T, b)\). Then:
+\begin{equation}
+p_{abs} = \frac{\#\{T : \text{dev}_{\text{best39}}(T) \le \text{dev}_{\text{best39}}(\text{leptons})\}}{84}.
+\end{equation}
+\textbf{Result:} \(p_{abs} = 10/84 = 0.1190\). Status: \textbf{not established} (which does not reach the 5\% significance level). We note that \(p_{abs}\) is calculated on the central values of the masses; the Monte Carlo over PDG errors affects the \(\text{dev}\) values but does not change the ranking of triplets.
+
+We acknowledge two statistical caveats: (1) the 9 masses are not strictly exchangeable (the top quark is significantly heavier than the others), which makes the permutation null conservative; (2) we use pole masses for the top quark and \(\overline{\text{MS}}\) masses for the lighter quarks (standard experimental practice, as the pole mass is measured directly for the top quark and \(\overline{\text{MS}}\) masses are standard for the lighter ones), which introduces a scheme dependence. Neither caveat changes the conclusion: the lepton triplet fails to stand out significantly.
+
+\textit{Note for the reader:} The lepton triplet is not extreme in either statistic. In the \(p_{abs}\) ranking (by \(\text{dev}_{\text{best39}}\)), it ranks 10th out of 84: 9 triplets have a strictly smaller \(\text{dev}_{\text{best39}}\), including \(\{\mu, b, t\}\) with dev = 0.005912 (§\ref{subsec:lookelsewhere}). In the asymmetry ranking (by \(\text{dev}_6 - \text{dev}_3\)), it ranks 16th out of 84.
+
+\textbf{What was pre-specified.} The pre-specified hypothesis was not ``base 15 is special'', but ``some base \(b \in [2,40]\) yields an anomalously small \(\text{dev}\)''. Base 15 turned out to be the minimum in this scan. The metric \(p_{abs} = 10/84\) accounts for this search by construction: each triplet is allowed to choose its best base (best-of-39), which is why \(p_{abs}\) is 0.1190 rather than 1/84. Pre-registration is documented in \texttt{nb10\_pvalue.md} §1–§2 (timestamp 2026-11-11 03:40) before the run.
+
+\subsection{Look-Elsewhere Effect}
+\label{subsec:lookelsewhere}
+The most ``grid-like'' triplet under best-of-39 is \(\{\mu, b, t\}\) at base 40 with a deviation of \(0.005912\), which is \textbf{4.76 times} better than the lepton signal (\(0.028148\)). This is a direct consequence of the look-elsewhere effect: scanning over 39 bases allows random triplets to ``try'' all bases.
+
+\subsection{Quarks}
+For quarks: MC mean at base 40 = \(0.178335 \pm 0.0146\); deterministic minimum \(\text{dev}_{\text{best39}} = 0.174249\). No base yields a deviation below \(5\%\). The best base 40 is unstable (the top-5 lie within \(\pm\text{std}\) of the Monte Carlo over PDG errors: spread 0.0035 < std 0.0146). The negative control is clean.
+
+\subsection{Fixed Base 15 (Secondary Line, with Caveat)}
+If base 15 is fixed without multiplicity correction, \(p_{\text{fixed}} = 1/84 = 0.0119\). \textbf{Caveat:} base 15 was found by scanning these same data, so \(p_{\text{fixed}}\) is invalidated by post-selection. It is not used in the abstract or the bottom line.
+
+\subsection{Relation to Koide}
+The Koide relation \(K = 2/3\) \cite{Koide:1981} has been known since 1981 and is not a result of this project. The nearest ``nice'' fractions (\(1/32\), \(1/91\)) are post-hoc: for any measured value, close fractions can always be found. The real fact of \(10^{-5}\) precision is Koide for measured masses (\(K = 0.66666051\), deviation \(6.2 \times 10^{-6}\)).
+
+\textbf{The 2.8\% and Koide are not independent:} integer exponents (0, 2, 3) yield \(K = 0.65591603\); fractional parts (\(1/32\), \(1/91\)) yield \(K = 0.66666378\) — exactly the degree of freedom needed to reach \(K = 2/3\). The agreement ``2.8\% + Koide'' is one piece of evidence in two formulations, not two independent ones.
+
+\subsection{Monte Carlo over PDG Errors}
+The Monte Carlo over PDG uncertainties (seed 42, \(N = 500\)) is a \textbf{stability test against measurement errors}, not a test of statistical significance. Result: quarks \(0.178335 \pm 0.0146\), leptons \(0.028148 \pm 1.61 \times 10^{-5}\). Significance is determined exclusively by the permutation test.
+
+\textit{On the std at bases 16 and 4:} the range \(10^{-9}\)–\(10^{-8}\) is confirmed by the actual run (\(5.24 \times 10^{-9}\) and \(1.05 \times 10^{-8}\)). The reason is structural: at these bases, the contribution of the mass perturbation to the three pairwise terms cancels pairwise to first order, unlike base 15, where they align.
+
+\textbf{Status of base 15: exploratory, not established.} The framework does not depend on this hypothesis. Negative controls are preserved. The primary criterion (best-of-39) is not established (\(p_{abs} = 10/84 = 0.1190\)); the secondary criterion (fixed base 15, \(1/84 = 0.0119\)) is only valid with the post-selection caveat.
+
+\section{Bounds on the Lattice Scale}
+\label{sec:bounds}
+
+\subsection{From Classification to Falsifiable Numbers}
+The classification framework operates after the fact. This section shows that it also produces numbers \textit{ahead} of experiment. A QCA rule with lattice step \(a\) reproduces the relativistic cone only up to a leading deviation whose order \(n\) and coefficient are fixed by the rule itself — not by a fit:
+\begin{equation}
+\frac{\Delta v}{c} \sim \gamma\,\Big(\frac{E\,a}{\hbar c}\Big)^{n}.
+\end{equation}
+Each implemented rule thus occupies a definite position in the space of ``degree of Lorentzianity'', and each position converts directly into an observational bound on \(a\). These constraints do not follow from continuum quantum mechanics or general relativity; they are consequences of the discrete local rule.
+
+\subsection{Rule-by-Rule Dispersion}
+
+\textbf{1D Dirac QCA (nb01).} The exact dispersion \(\omega(k)=\arccos(\cos m\,\cos k)\), verified numerically to \(9\times10^{-16}\), yields \(v \equiv 1\) identically, at all \(k\), for \(m=0\): the photon sector of this rule carries no velocity correction at any order, and time-of-flight tests are inapplicable. The massive branch deforms the relativistic mass shell with a fixed coefficient:
+\begin{equation}
+\omega^2 = k^2 + m^2\left(1 - \frac{k^2}{3}\right) + O(6),
+\end{equation}
+verified numerically at all control points (e.g.\ \(\Delta\omega^2 = -1.338\times10^{-4}\) vs.\ \(-1.333\times10^{-4}\) at \(k=0.1\), \(m=0.2\)).
+
+\textbf{2D honeycomb QCA (nb06).} Expansion around the Dirac point factorizes exactly into isotropic and trigonal-warping parts. With \(t \equiv |\vec{k}-\vec{K}|\,a\):
+\begin{equation}
+\frac{\Delta v}{c} = \frac{1}{4}\,t\cos 3\theta - \frac{21}{64}\,t^{2},
+\end{equation}
+both coefficients rational, verified numerically to \(10^{-4}\) at \(t \le 0.1\) (isotropic slope \(d\omega/dt = 3/2 - (63/128)\,t^2\); fitted \(-0.4918\) to \(-0.4921\) vs.\ the exact \(-63/128 = -0.4922\)). The warping term reproduces the measured honeycomb anisotropy of nb07 (isotropy ratio 1.0253) as a \textbf{prediction} of the rule with fixed coefficient \(1/4\).
+
+\textbf{3D domain-wall QCA (nb08).} The topological surface mode exists by index protection: \(E_0 = 0\) to machine precision, independent of wall length. Its velocity is fixed by the degenerate null-space projection,
+\begin{equation}
+v_0 = \max\big|\mathrm{eig}\big(P\,\alpha_j\,P\big)\big|,
+\end{equation}
+verified to all digits (e.g.\ \(v_0 = 0.101909\) with branch speeds \(E_\pm(k)/k = \pm0.101909\)). The dispersion is \(E(k) = v_0\,k + c_2\,k^3\), with relative curvature \(\gamma_{rel} \approx 3.9\) for the canonical profile \((m_0,\xi)\).
+
+\subsection{Bounds}
+Four independent observational channels constrain \(a\) (Table~\ref{tab:bounds}).
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Rule (notebook)} & \textbf{Observable} & \textbf{Bound on \(a\)} \\ \hline
+1D Dirac (nb01), photon: \(\Delta v \equiv 0\) exactly & photon time-of-flight & inapplicable (zero correction at all orders) \\ \hline
+1D Dirac (nb01), photon: Brillouin-zone edge \(E < \pi\hbar c/a\) & PeV photons (Crab) \cite{LHAASO:2024} & \(a < 3\times10^{13}\,l_{Pl}\) \\ \hline
+1D Dirac (nb01), massive branch: mass-shell deformation \(-m^2p^2a^2/3\) & CR spectrum near GZK & \(a \lesssim 10^{9}\,l_{Pl}\) \\ \hline
+2D honeycomb (nb06), fermion: isotropic \(-(21/64)\,t^2\) & GRB 090510 \cite{Abdo:2009} & \(a < 2\times10^{8}\,l_{Pl}\) \\ \hline
+2D honeycomb (nb06), fermion: isotropic \(-(21/64)\,t^2\) & GRB 221009A \cite{LHAASO:2024} & \(a < 2\times10^{7}\,l_{Pl}\) \\ \hline
+2D honeycomb (nb06), photon: warping \(\tfrac12 t\cos3\theta\) & time-of-flight, single direction & \(a < 0.07\,l_{Pl}\) --- \textbf{excluded}: a photon cannot be the honeycomb fermionic cone \\ \hline
+3D domain wall (nb08), fermion: \(\gamma_{rel}\,(ka)^2\), \(\gamma_{rel} \approx 3.9\) & neutrino timing (SN1987A) \cite{Hirata:1987} & \(a \lesssim 10^{9}\)--\(10^{10}\,l_{Pl}\) \\ \hline
+Naive lattice (reference), \(n=2\), coefficient \(1/2\) & GRB 090510 / GRB 221009A & \(a < 1.5\times10^{8} \,/\, 10^{7}\,l_{Pl}\) \\ \hline
+\end{tabularx}
+\caption{Bounds on the QCA lattice scale from the implemented rules. The order \(n\) and coefficient of each correction are fixed by the rule (structure); which rule and profile are realized is data.}
+\label{tab:bounds}
+\end{table}
+
+The time-of-flight limits adopt the published lower bounds on the LIV scale: \(E_{QG,1} > 1.2\,E_{Pl}\) (GRB 090510) \cite{Abdo:2009}; \(E_{QG,1} > 7.6\,E_{Pl}\) and \(E_{QG,2} > 1.3\times10^{11}\) GeV (Fermi-LAT, 95\% CL) \cite{Vasileiou:2013}; \(E_{QG,1} > 10\,E_{Pl}\) and \(E_{QG,2} > 6\times10^{-8}\,E_{Pl}\) (GRB 221009A, 95\% CL) \cite{LHAASO:2024}; an independent reanalysis gives \(E_{QG,2} > 5.8\times10^{-8}\,E_{Pl}\) \cite{Piran:2023}. The conversion uses \(\Delta v/c = \gamma\,(E a/\hbar c)^n\) with the standard source-frame convention; the Brillouin-zone bound assumes no fermion-doubling rescue above the photon band.
+
+All four channels independently indicate \(a \lesssim 10^{7}\)--\(10^{10}\,l_{Pl}\) --- a mutual consistency the framework did not tune for. Every new GRB tightens these bounds: the lattice scale is a measurable quantity of the framework.
+
+\subsection{The Selection Rule}
+The consistency of sectors closes into a constraint the framework imposes on its \textit{own} data sector. The observed equality of photon and fermion speeds (SN1987A \cite{Hirata:1987}) requires \(v_0 \to 1\), i.e.\ a sharp wall; but the numerical profile scan shows the relative curvature diverges as the wall sharpens (\(\gamma_{rel}: 3.9 \to 1.4\times10^{8}\)). A wall cannot be simultaneously luminal and weakly curved: the profile parameters \((m_0,\xi)\) are thereby selected by observation, not by choice.
+
+\textbf{Scope of the statement.} The product-form rebuild (nb21) clarifies which parts of this tension are structural. The exact zero mode \(E_0=0\) and the velocity-projection identity \(v_0 = \max|\mathrm{eig}(P\,\alpha_j\,P)|\) survive the change of discretization; the curvature coefficient does not: in product form \(\gamma_{rel}\) is non-monotonic in the profile parameters and changes sign. The monotonic divergence \(\gamma_{rel} \to \infty\) as \(v_0 \to 1\) is therefore a property of the Hamiltonian discretization family \(U = e^{-iH\tau}\), not of the QCA framework as such. The selection-rule statement is correspondingly narrowed: within the Hamiltonian family, the wall profile is selected by observation; across discretization families, only the orders of corrections and the exactness of the zero mode are invariant.
+
+\textbf{Verdict:} this is the first instance in the program where the structure class constrains the data class from within.
+
+\subsection{Status and Caveats}
+Two caveats bound the claim. (i) nb06 and nb08 use the Hamiltonian discretization \(U = e^{-iH\tau}\). The product-form rebuild (nb21) is complete: the orders of the leading corrections and the exact zero mode \(E_0 = 0\) are invariant, as is the velocity identity \(v_0 = \max|\mathrm{eig}(P\,\alpha_j\,P)|\); the coefficients \((v_0\), \(\gamma_{rel})\) shift and, for \(\gamma_{rel}\), do not even transfer qualitatively (non-monotonic, sign-changing). The bounds of Table~\ref{tab:bounds} are therefore quoted at the level of orders, uniformly for all rules. (ii) The warping-based exclusion of the honeycomb photon relies on a fixed propagation direction; an isotropic average weakens it, but not to below \(l_{Pl}\). Within these limits, the bounds of Table~\ref{tab:bounds} constitute the first quantitative, falsifiable output of the framework.
+
+\section{Falsification Criterion}
+\label{sec:falsification}
+The thesis of the separation of structure and data would be falsified if:
+\begin{enumerate}
+    \item A statistically significant base is found for quarks in \(b \in [2, 40]\) using the same method as for leptons (\(p < 0.01\));
+    \item Adding local unitary interactions (a) changes the classification of any sector from ``structure'' to ``data'', or (b) requires fitting a parameter previously reproduced without fitting;
+    \item The CP phase is derived from QCA rules without free parameters, which would move it from ``data'' to ``structure'';
+    \item Any observation requiring a lattice step \(a\) above the bounds of Section~\ref{sec:bounds}: in particular, a linear-in-energy photon delay (\(n=1\) with order-unity coefficient), which all rules of the present family except the 1D Dirac rule produce, would demand \(a > l_{Pl}\) and falsify the honeycomb and naive-lattice families.
+\end{enumerate}
+None of the four has occurred. The base-15 observation for leptons does not reach the general significance threshold of \(p < 0.01\) (its \(p_{abs} = 0.1190\) is far from it). This is consistent with the approach: base 15 was an exploratory observation, not a structural derivation.
+
+\section{Limitations}
+\begin{enumerate}
+    \item QCA is an approach, not a ``theory of everything''.
+    \item All successful structural results reproduce known physics. The novel quantitative content of the framework is the set of lattice-scale bounds (Section~\ref{sec:bounds}); these are constraints on the rule, not positive predictions of new effects. \(\Sigma m_\nu = 0.0608\) eV (nb13) remains a consistency check with the DESI DR2 upper bound \cite{DESI:2025}.
+    \item Yukawa couplings are not explained.
+    \item The interpretation of the ``4D operator'' is philosophical.
+    \item \textbf{Base 15: \(p_{abs} = 10/84 = 0.1190\), status not established}; the hypothesis is exploratory, and the framework does not depend on it. The look-elsewhere ratio is 4.76. The base-15 analysis serves as a methodological demonstration of falsifying numerical hypotheses, not as a physical discovery.
+    \item Neutrinos and constants do not follow the base-15 grid.
+    \item Three generations: the mechanism is exact in 1D, 2D requires overlap fermions; the number \(N = 3\) is input.
+    \item CP violation: the framework can accommodate it, but the phase \(\delta\) is input.
+    \item 2.8\% and Koide are not independent (fractional exponents are a consequence of \(K = 2/3\)).
+    \item \textbf{The look-elsewhere factor 4.76 is a lower bound.} It accounts only for the 39 bases in nb10, not for hypotheses tested in v1–v13 (Koide, SVD, DESI, alternative normalizations). The true multiplicity correction is strictly larger than 4.76, so \textbf{\(p_{abs} = 0.1190\) is a lower bound, not a full correction}. This makes the base-15 conclusion even less established, not more.
+    \item Robustness checks regarding the MC sample size (N=500 vs N=1000) and the random seed (42, 43, 44) yield identical rankings and deviations within the stated errors; the mean-vs-max aggregation is left for v15.
+    \item Multi-center cosmology is not tested. The approach is neutral to initial conditions (single-center vs. multi-center initialization).
+    \item Bounce cosmology and pre-inflationary phases are not tested.
+    \item Gravity is not tested. The emergence of \(1/r^2\) from the QCA lattice is a task for a separate notebook (planned; notebook numbering assigned separately).
+    \item SM chiral left-handed doublets are not implemented. Overlap fermions (nb18 Part C) provide the technology, but the specific embedding of \(SU(2)_L\) doublets is not done.
+    \item The dispersion coefficients of Section~\ref{sec:bounds} are computed for the Hamiltonian discretization \(U = e^{-iH\tau}\) (nb06/nb08). The product-form rebuild (nb21) establishes what survives the change of discretization: the exact zero mode \(E_0 = 0\) and the identity \(v_0 = \max|\mathrm{eig}(P\,\alpha_j\,P)|\) are invariant (structure); the curvature coefficient \(\gamma_{rel}\) is not (ink, in a strong sense: non-monotonic, sign-changing). A product-form realization of the honeycomb rule on two components is impossible (flat bands), consistent with the Pisa uniqueness theorems; the product-form counterpart is the Weyl QCA with \(s=4\) \cite{Bisio:2015}, which reproduces the cone exactly. The bounds of Table~\ref{tab:bounds} hold at the level of orders; coefficients are accurate within a given discretization family.
+\end{enumerate}
+
+\section{Conclusion}
+The ``structure and data'' approach is confirmed at 8 distinct levels of structure (nb01–06, 08, 18), 4 consistency checks with quantum mechanics (nb12, 15–17), 5 negative controls (nb07, 11, 14, 18A, 19 T0–T2), and 4 data classifications (nb09, 10, 13, 19 T4–T5).
+
+\textbf{Main result of v15.1.} The separation of structure and data does not depend on the base-15 hypothesis, and the framework produces its first quantitative, falsifiable output: the lattice-scale bounds (Section~\ref{sec:bounds}).
+\begin{itemize}
+    \item \textbf{8 distinct structural sectors} (Dirac, U(1), SU(2), mass-independence, Higgs, honeycomb lattice, 3D wall, 3 generations) — derived from QCA.
+    \item \textbf{4 checks of Class B} (CPT, \(c = 1\), entanglement, Pauli) — consistent with quantum mechanics.
+    \item \textbf{5 negative controls of Class C} — the classification is non-trivial.
+    \item \textbf{4 data classifications} (quarks, base scan, neutrinos, CP phase) — parameters are not derived.
+    \item \textbf{Base 15} — an exploratory observation, \textbf{not established} (\(p_{abs} = 10/84 = 0.1190\), lower bound; look-elsewhere ratio 4.76). The framework does not depend on it.
+    \item \textbf{Lattice-scale bounds (Section~\ref{sec:bounds})} — the first quantitative output: four independent channels give \(a \lesssim 10^{7}\)--\(10^{10}\,l_{Pl}\); the 1D Dirac photon is exactly luminal; the honeycomb fermionic cone is excluded as the photon sector; and the wall-profile selection rule (within the Hamiltonian discretization family; the product-form rebuild nb21 confirms the exact zero mode and the velocity identity as invariant) is the first case where structure constrains data from within.
+\end{itemize}
+
+The thesis ``structure is derivable, data is input'' is \textbf{falsifiable}: the four criteria in Section~\ref{sec:falsification} define the conditions for refutation. None of them has been realized. The approach is neither a ``theory of everything'' nor the simulation hypothesis; it is a classification of what follows from local unitarity and what must be given from outside.
+
+\section*{Acknowledgements}
+The author conceptualized the research, designed the physical framework, formulated the statistical methodology, and validated all results. Large Language Models (LLMs) were used as an assistive tool for code generation (Python/Jupyter) and language editing. The author provided all algorithmic instructions, critically debugged the code, and verified all outputs against physical constraints. The author takes full responsibility for the integrity and accuracy of all content.
+
+\begin{thebibliography}{99}
+\bibitem{Koide:1981}
+Y.~Koide, ``New Formula for the Cabibbo Angle and Composite Quarks and Leptons,'' Phys. Rev. Lett. \textbf{47}, 1241 (1981).
+
+\bibitem{Ginsparg:1982}
+P.~H.~Ginsparg and K.~G.~Wilson, ``A remnant of chiral symmetry on the lattice,'' Phys. Rev. D \textbf{25}, 2649 (1982).
+
+\bibitem{Jackiw:1981}
+R.~Jackiw and P.~Rossi, ``Zero modes of the vortex-fermion system,'' Nucl. Phys. B \textbf{190}, 681 (1981).
+
+\bibitem{SSH:1979}
+W.~P.~Su, J.~R.~Schrieffer, and A.~J.~Heeger, ``Solitons in Polyacetylene,'' Phys. Rev. Lett. \textbf{42}, 1698 (1979).
+
+\bibitem{PDG:2022}
+R.~L.~Workman \textit{et al.} [Particle Data Group], ``Review of Particle Physics,'' Prog. Theor. Exp. Phys. \textbf{2022}, 083C01 (2022).
+
+\bibitem{DESI:2025}
+DESI Collaboration, ``Cosmology in Extended Parameter Space with DESI Data Release 2 Baryon Acoustic Oscillations,'' arXiv:2503.14738 [astro-ph.CO] (2025).
+
+\bibitem{D'Ariano:2017}
+G.~M.~D'Ariano and P.~Perinotti, ``Quantum cellular automata and free quantum field theory,'' Frontiers of Physics \textbf{12}, 1 (2017).
+
+\bibitem{Bisio:2015}
+A.~Bisio, G.~M.~D'Ariano, P.~Perinotti, and A.~Tosini, ``Weyl, Dirac and Maxwell quantum cellular automata,'' Found. Phys. \textbf{45}, 1203 (2015).
+
+\bibitem{Lloyd:2006}
+S.~Lloyd, ``Programming the Universe: A Quantum Computer Scientist Takes on the Cosmos,'' (Alfred A. Knopf, New York, 2006).
+
+\bibitem{tHooft:2016}
+G.~'t~Hooft, ``The Cellular Automaton Interpretation of Quantum Mechanics,'' Fundamental Theories of Physics \textbf{185}, Springer (2016).
+
+\bibitem{Elze:2022}
+H.-T.~Elze, ``Are Quantum-Classical Hybrids Compatible with Ontological Cellular Automata?,'' Universe \textbf{8}, 207 (2022).
+
+\bibitem{Arrighi:2019}
+P.~Arrighi, ``An overview of Quantum Cellular Automata,'' Natural Computing \textbf{18}, 885 (2019).
+
+\bibitem{Froggatt:1979}
+C.~D.~Froggatt and H.~B.~Nielsen, ``Hierarchy of Quark Masses, Cabibbo Angles and CP Violation,'' Nucl. Phys. B \textbf{147}, 277 (1979).
+
+\bibitem{Wolfram:2002}
+S.~Wolfram, ``A New Kind of Science,'' (Wolfram Media, 2002).
+
+\bibitem{Abdo:2009}
+A.~A.~Abdo \textit{et al.} [Fermi LAT and GBM Collaborations], ``A limit on the variation of the speed of light arising from quantum gravity effects,'' Nature \textbf{462}, 331 (2009).
+
+\bibitem{Vasileiou:2013}
+V.~Vasileiou \textit{et al.}, ``Constraints on Lorentz invariance violation from Fermi-Large Area Telescope observations of gamma-ray bursts,'' Phys. Rev. D \textbf{87}, 122001 (2013).
+
+\bibitem{LHAASO:2024}
+LHAASO Collaboration, ``Stringent Tests of Lorentz Invariance Violation from LHAASO Observations of GRB 221009A,'' Phys. Rev. Lett. \textbf{133}, 071501 (2024).
+
+\bibitem{Piran:2023}
+T.~Piran and D.~D.~Ofengeim, ``Lorentz Invariance Violation Limits from GRB 221009A,'' arXiv:2308.03031 [astro-ph.HE] (2023).
+
+\bibitem{Hirata:1987}
+K.~Hirata \textit{et al.}, ``Observation of a neutrino burst from the supernova SN1987A,'' Phys. Rev. Lett. \textbf{58}, 1490 (1987).
+
+\end{thebibliography}
+
+\end{document}
